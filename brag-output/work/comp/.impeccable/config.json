@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-16T21:08:53.954Z",
+        "reason": "Clipio's own paper theme from clipio/ui/components/Theme.qml; the brag video must match the product"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-16T21:08:53.974Z",
+        "reason": "mirrors the real docs/index.html download card with its download note; recreating product UI"
+      }
+    ]
+  }
+}

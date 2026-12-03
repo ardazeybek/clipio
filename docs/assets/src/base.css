@@ -21,6 +21,14 @@
   --sans: 'Nunito', 'Segoe UI', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
 }
+/* Dark tokens — render.sh draws <name>-dark.png with these (GitHub dark theme) */
+[data-theme="dark"] {
+  --paper: #2B2521; --sheet: #352E29; --edge: #4A4038; --stack: #3B332D; --dots: #6E6053;
+  --ink: #F3EADC; --ink-2: #CDBFAE; --pencil: #A09281;
+  --accent-dk: #F2A688; --accent-soft: #4C3329; --tape: #B8975A;
+  --sage-dk: #A6CDB0; --sage-soft: #2D3C31;
+}
+
 
 /* Canvas: 1280 px wide, transparent outside the paper panel (room for the stack shadow) */
 * { box-sizing: border-box; margin: 0; padding: 0; }

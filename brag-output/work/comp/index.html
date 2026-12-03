@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- Clipio brag video: vertical 21s launch film — download, press Install, press Ctrl+Shift+V. -->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Nunito"; src: url("assets/nunito.woff2") format("woff2"); font-weight: 200 1000; }
+      :root {
+        --paper: #F6EFE1; --sheet: #FFFCF5; --edge: #E4D8C2; --stack: #E9DFCB; --desk: #EDE4D3;
+        --ink: #3D3530; --pencil: #8A7E6E; --accent: #E58F6F; --tape: #F3D9A4; --sage: #9CC3A6;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--desk); }
+      #root {
+        position: relative; width: 1080px; height: 1920px; font-family: "Nunito", sans-serif; color: var(--ink);
+        background: var(--desk) repeating-linear-gradient(transparent 0 63px, rgba(154,142,126,.12) 63px 64px);
+      }
+      .scene, video { transform-origin: 540px 820px; }
+      .scene { position: absolute; inset: 0; scale: 0.86; z-index: 2; }
+      video { scale: 0.86; }
+      .center { position: absolute; left: 0; right: 0; text-align: center; }
+
+      /* step caption at the top band */
+      .step { top: 300px; display: flex; justify-content: center; align-items: center; gap: 26px; }
+      .num {
+        width: 96px; height: 96px; border-radius: 50%; background: #C0603F; color: var(--sheet);
+        font-size: 58px; font-weight: 900; display: grid; place-items: center; box-shadow: 0 6px 0 #94472D;
+      }
+      .label { font-size: 76px; font-weight: 900; letter-spacing: -0.02em; }
+      .sub { font-size: 46px; font-weight: 800; color: #6B5F50; }
+
+      /* hook */
+      .hook { top: 660px; font-size: 108px; font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; }
+      .hook .w { display: inline-block; }
+      .hook .peach { color: #B85E3E; }
+
+      /* download card (docs/index.html styles, scaled up) */
+      .card {
+        position: absolute; left: 110px; width: 860px; top: 520px; background: var(--sheet);
+        border: 2px solid var(--edge); border-radius: 40px; padding: 70px 56px 56px; text-align: center;
+        box-shadow: 12px 16px 0 var(--stack), 0 30px 70px rgba(92,69,41,.16);
+      }
+      .card::before {
+        content: ""; position: absolute; top: -22px; left: 50%; width: 200px; height: 46px; margin-left: -100px;
+        background: var(--tape); opacity: .92; border-radius: 5px; transform: rotate(-3deg);
+      }
+      .card img { width: 190px; height: 190px; }
+      .card h1 { font-size: 72px; font-weight: 800; margin: 10px 0 6px; }
+      .card .lead { font-size: 34px; color: #6B5F50; margin-bottom: 48px; }
+      .big {
+        display: inline-block; padding: 30px 56px; border-radius: 26px; background: #C0603F; color: var(--sheet);
+        font-size: 40px; font-weight: 800; box-shadow: 0 8px 0 #94472D;
+      }
+      .toast {
+        display: inline-flex; gap: 16px; align-items: center; margin-top: 46px; padding: 18px 30px; border-radius: 18px;
+        background: var(--paper); border: 2px dashed var(--edge); font-size: 32px; font-weight: 700;
+      }
+      .toast b { color: #4F7D62; font-size: 38px; }
+
+      /* recorded windows */
+      video { position: absolute; display: block; z-index: 1; }
+      .cursor { z-index: 5; }
+      #setupVid { left: 34px; top: 480px; width: 1012px; height: 946px; }
+      #panelVid { left: 23px; top: 520px; width: 1034px; height: 864px; }
+
+      /* keycaps */
+      .keys { top: 820px; display: flex; justify-content: center; gap: 34px; }
+      .cap {
+        min-width: 200px; height: 200px; padding: 0 40px; border-radius: 34px; background: var(--sheet);
+        border: 3px solid var(--edge); box-shadow: 0 14px 0 var(--stack); font-size: 84px; font-weight: 900;
+        display: grid; place-items: center;
+      }
+
+      /* cursor */
+      .cursor { position: absolute; width: 74px; height: 92px; left: 0; top: 0; }
+
+      /* outro */
+      .logo { position: absolute; left: 400px; top: 470px; width: 280px; height: 280px; }
+      .name { top: 790px; font-size: 170px; font-weight: 900; letter-spacing: -0.04em; }
+      .tag { top: 1010px; font-size: 46px; font-weight: 700; color: #6B5F50; }
+      .chips { top: 1130px; display: flex; justify-content: center; gap: 18px; }
+      .chip { padding: 14px 30px; border-radius: 40px; font-size: 36px; font-weight: 800; background: var(--sheet); border: 2px solid var(--edge); }
+      .chip.free { background: var(--tape); border-color: var(--tape); }
+      .url { top: 1300px; font-size: 44px; font-weight: 800; color: #B3593A; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21" data-width="1080" data-height="1920">
+
+      <!-- 1. hook -->
+      <section id="s1" class="scene clip" data-start="0" data-duration="2.6" data-track-index="0">
+        <div class="center hook">
+          <span class="w">Copied</span> <span class="w">something…</span><br />
+          <span class="w peach">then</span> <span class="w peach">lost</span> <span class="w peach">it?</span>
+        </div>
+      </section>
+
+      <!-- 2. download -->
+      <section id="s2" class="scene clip" data-start="2.5" data-duration="4.1" data-track-index="1">
+        <div class="center step"><div class="num">1</div><div class="label">Download</div></div>
+        <div class="card" id="card">
+          <img src="assets/clipio.svg" alt="" />
+          <h1>Clipio</h1>
+          <p class="lead">A cozy clipboard history.<br />Everything you copy, kept on paper.</p>
+          <div class="big" id="dlBtn">Download for Windows</div><br />
+          <div class="toast" id="toast"><b>✓</b> Clipio-Setup.exe</div>
+        </div>
+        <svg class="cursor" id="cur2" viewBox="0 0 37 46"><path d="M2 2 L2 36 L11 28 L17 43 L23 40 L17 26 L30 26 Z" fill="#3D3530" stroke="#FFFCF5" stroke-width="3" stroke-linejoin="round"/></svg>
+      </section>
+
+      <!-- 3. install -->
+      <section id="s3" class="scene clip" data-start="6.5" data-duration="6.1" data-track-index="2">
+        <div class="center step" id="step3"><div class="num">2</div><div class="label">Press Install</div></div>
+        <div class="center sub" id="sub3" style="top:1500px">No Python. No admin rights.</div>
+        <svg class="cursor" id="cur3" viewBox="0 0 37 46"><path d="M2 2 L2 36 L11 28 L17 43 L23 40 L17 26 L30 26 Z" fill="#3D3530" stroke="#FFFCF5" stroke-width="3" stroke-linejoin="round"/></svg>
+      </section>
+
+      <!-- 4. shortcut + panel -->
+      <section id="s4" class="scene clip" data-start="12.5" data-duration="4.6" data-track-index="3">
+        <div class="center step"><div class="num">3</div><div class="label">Press the shortcut</div></div>
+        <div class="center keys" id="keys"><div class="cap">Ctrl</div><div class="cap">⇧</div><div class="cap">V</div></div>
+        <div class="center sub" id="sub4" style="top:1450px">Type. Find. Paste.</div>
+      </section>
+
+      <!-- 5. outro -->
+      <section id="s5" class="scene clip" data-start="17" data-duration="4" data-track-index="4">
+        <img class="logo" id="logo" src="assets/clipio.svg" alt="" />
+        <div class="center name" id="name">Clipio</div>
+        <div class="center tag" id="tag">That's the whole setup.</div>
+        <div class="center chips" id="chips"><span class="chip free">Free</span><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">Linux</span></div>
+        <div class="center url" id="url">ardazeybek.github.io/clipio</div>
+      </section>
+
+
+      <video id="setupVid" src="assets/setup.mp4" muted playsinline data-start="6.5" data-duration="6.1" data-media-start="0"></video>
+      <video id="panelVid" src="assets/panel.mp4" muted playsinline data-start="13.0" data-duration="4.1" data-media-start="0.1"></video>
+
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="21" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const out = "power3.out", inn = "power2.in";
+
+      // 1. hook: words land on the beat
+      tl.from("#s1 .w", { y: 60, opacity: 0, duration: 0.35, ease: "back.out(1.6)", stagger: 0.22 }, 0.05);
+      tl.to("#s1 .hook", { y: -40, opacity: 0, duration: 0.25, ease: inn }, 2.25);
+
+      // 2. download card rises, cursor clicks, file arrives
+      tl.from("#s2 .step", { y: 30, opacity: 0, duration: 0.4, ease: out }, 2.55);
+      tl.from("#card", { y: 140, opacity: 0, rotation: 2, duration: 0.6, ease: out }, 2.6);
+      tl.set("#toast", { opacity: 0, y: 20 }, 0);
+      tl.fromTo("#cur2", { x: 900, y: 1700, opacity: 0 }, { x: 560, y: 1150, opacity: 1, duration: 1.1, ease: "power2.inOut" }, 3.2);
+      tl.to("#cur2", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 4.45);
+      tl.to("#dlBtn", { y: 6, boxShadow: "0 2px 0 #94472D", duration: 0.08, yoyo: true, repeat: 1 }, 4.45);
+      tl.to("#toast", { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 4.75);
+      tl.to("#cur2", { opacity: 0, duration: 0.3 }, 5.6);
+      tl.to(["#s2 .step", "#card"], { y: -60, opacity: 0, duration: 0.3, ease: inn, stagger: 0.05 }, 6.2);
+
+      // 3. real setup window; cursor presses Install
+      tl.from("#step3", { y: 30, opacity: 0, duration: 0.4, ease: out }, 6.55);
+      tl.from("#setupVid", { y: 80, opacity: 0, duration: 0.5, ease: out }, 6.5);
+      tl.fromTo("#cur3", { x: 760, y: 1650, opacity: 0 }, { x: 447, y: 1288, opacity: 1, duration: 0.9, ease: "power2.inOut" }, 6.9);
+      tl.to("#cur3", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 7.92);
+      tl.to("#cur3", { x: 800, y: 1700, opacity: 0, duration: 0.6, ease: inn }, 8.4);
+      tl.from("#sub3", { y: 20, opacity: 0, duration: 0.4, ease: out }, 8.5);
+      tl.to("#step3 .label", { scale: 1.06, duration: 0.15, yoyo: true, repeat: 1 }, 10.5);
+      tl.to(["#step3", "#setupVid", "#sub3"], { y: -60, opacity: 0, duration: 0.3, ease: inn, stagger: 0.04 }, 12.2);
+
+      // 4. keycaps press on the beat, then the panel
+      tl.from("#s4 .step", { y: 30, opacity: 0, duration: 0.4, ease: out }, 12.5);
+      tl.from("#keys .cap", { y: 80, opacity: 0, duration: 0.3, ease: "back.out(2)", stagger: 0.08 }, 12.5);
+      tl.to("#keys .cap", { y: 12, boxShadow: "0 2px 0 #E9DFCB", duration: 0.07 }, 12.98);
+      tl.to("#keys", { scale: 0.6, y: -260, opacity: 0, duration: 0.35, ease: inn }, 13.15);
+      tl.from("#panelVid", { scale: 0.92, opacity: 0, duration: 0.35, ease: out }, 13.05);
+      tl.from("#sub4", { y: 20, opacity: 0, duration: 0.4, ease: out }, 14.0);
+      tl.to(["#s4 .step", "#panelVid", "#sub4"], { y: -60, opacity: 0, duration: 0.3, ease: inn, stagger: 0.04 }, 16.7);
+
+      // 5. outro
+      tl.from("#logo", { y: -120, rotation: -10, opacity: 0, duration: 0.6, ease: "back.out(1.7)" }, 17.0);
+      tl.from("#name", { y: 50, opacity: 0, duration: 0.45, ease: out }, 17.2);
+      tl.from("#tag", { y: 30, opacity: 0, duration: 0.4, ease: out }, 17.5);
+      tl.from("#chips .chip", { y: 30, opacity: 0, duration: 0.35, ease: "back.out(2)", stagger: 0.08 }, 18.0);
+      tl.from("#url", { y: 20, opacity: 0, duration: 0.4, ease: out }, 18.5);
+      tl.to("#root", { opacity: 1, duration: 0.01 }, 20.99);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
